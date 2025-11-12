@@ -12,6 +12,418 @@ JS game engines:
 - client: frontend, user interface, graphics, input handling
 - server: backend, game logic, database management, multiplayer coordination
 
+alt+shift+down arrow to duplicate line
+
+daily.dev daily tech news and updates
+
 API acts as the bridge between client and serverto test if the server exists and send s a reponse, we use Postman 
 
+    //fetch sends a req for the link we give and then returns a response, then we tell tp make that response a json
+    fetch("https://restcountries.com/v3.1/name/"+country).then(res => res.json())
 
+    .then(data => {
+        document.getElementById("countryName").innerText = data[0].name.common
+        document.getElementById("countryFlag").innerHTML=`<img src="${data[0].flags.png}" width=250>`
+        document.getElementById("officialName").innerText=data[0].name.Official
+        document.getElementById("officialName").innerText=data[0].name.nativeName.ara
+    })
+
+
+===============
+freeAPI.github.io#categories can use free APIs of different stuff, like how we got countries details from restcountries
+
+
+====================
+
+1. name - Country Names
+name.common: "Qatar" - The commonly used short name
+name.official: "State of Qatar" - The official full name
+name.nativeName.ara.official: "دولة قطر" - Official name in Arabic
+name.nativeName.ara.common: "قطر" - Common name in Arabic
+2. tld - Top Level Domains
+[".qa", "قطر."] - Internet domain extensions for Qatar (both Latin and Arabic)
+3. Country Codes
+cca2: "QA" - 2-letter country code (ISO 3166-1 alpha-2)
+ccn3: "634" - 3-digit country code (ISO 3166-1 numeric)
+cca3: "QAT" - 3-letter country code (ISO 3166-1 alpha-3)
+cioc: "QAT" - International Olympic Committee code
+4. Status Indicators
+independent: true - Qatar is an independent nation
+status: "officially-assigned" - Has official ISO country code
+unMember: true - Member of the United Nations
+5. currencies - Money
+currencies.QAR.name: "Qatari riyal" - Currency name
+currencies.QAR.symbol: "ر.ق" - Currency symbol
+6. idd - International Dialing
+idd.root: "+9" - First part of phone code
+idd.suffixes: ["74"] - Complete code is +974
+7. capital
+["Doha"] - Capital city (in an array because some countries have multiple capitals)
+8. altSpellings - Alternative Names
+["QA", "State of Qatar", "Dawlat Qaṭar"] - Other ways to refer to Qatar
+9. Geographic Region
+region: "Asia" - Continent
+subregion: "Western Asia" - More specific region
+10. languages
+languages.ara: "Arabic" - Official language(s) spoken
+11. latlng - Coordinates
+[25.5, 51.25] - Latitude and Longitude of the country's center
+12. landlocked
+false - Qatar has coastline (it's a peninsula)
+13. borders
+["SAU"] - Countries it shares land borders with (Saudi Arabia)
+14. area
+11586 - Total area in square kilometers
+15. demonyms - What You Call People From There
+demonyms.eng.f: "Qatari" - Female demonym in English
+demonyms.eng.m: "Qatari" - Male demonym in English
+demonyms.fra.f: "Qatarienne" - Female demonym in French
+demonyms.fra.m: "Qatarien" - Male demonym in French
+16. translations - Country Name in Other Languages
+The country name translated into 20+ languages:
+
+ara: Arabic - "دولة قطر" / "قطر"
+bre: Breton - "Stad Katar" / "Katar"
+ces: Czech - "Stát Katar" / "Katar"
+cym: Welsh - "State of Qatar" / "Qatar"
+deu: German - "Staat Katar" / "Katar"
+est: Estonian - "Katari Riik" / "Katar"
+fin: Finnish - "Qatarin valtio" / "Qatar"
+fra: French - "État du Qatar" / "Qatar"
+hrv: Croatian - "Država Katar" / "Katar"
+hun: Hungarian - "Katari Állam" / "Katar"
+ind: Indonesian - "Negara Qatar" / "Qatar"
+ita: Italian - "Stato del Qatar" / "Qatar"
+jpn: Japanese - "カタール国" / "カタール"
+kor: Korean - "카타르국" / "카타르"
+nld: Dutch - "Staat Qatar" / "Qatar"
+per: Persian - "دولت قطر" / "قطر"
+pol: Polish - "Państwo Katar" / "Katar"
+por: Portuguese - "Estado do Qatar" / "Catar"
+rus: Russian - "Государство Катар" / "Катар"
+slk: Slovak - "Katarský štát" / "Katar"
+spa: Spanish - "Estado de Qatar" / "Catar"
+srp: Serbian - "Држава Катар" / "Катар"
+swe: Swedish - "Staten Qatar" / "Qatar"
+tur: Turkish - "Katar Devleti" / "Katar"
+urd: Urdu - "ریاستِ قطر" / "قطر"
+zho: Chinese - "卡塔尔国" / "卡塔尔"
+17. flag
+"🇶🇦" - Unicode flag emoji
+18. maps - Map Links
+maps.googleMaps: Link to Google Maps
+maps.openStreetMaps: Link to OpenStreetMap
+19. population
+3173024 - Total population count
+20. fifa
+"QAT" - FIFA (soccer/football) country code
+21. car - Driving Information
+car.signs: ["Q"] - International vehicle registration code
+car.side: "right" - Which side of the road they drive on
+22. timezones
+["UTC+03:00"] - Time zone(s) used in the country
+23. continents
+["Asia"] - Which continent(s) the country is on
+24. flags - Flag Images
+flags.png: URL to PNG image of flag
+flags.svg: URL to SVG (vector) image of flag
+flags.alt: Description of the flag design
+25. coatOfArms - National Emblem
+coatOfArms.png: URL to PNG image of coat of arms
+coatOfArms.svg: URL to SVG image of coat of arms
+26. startOfWeek
+"sunday" - Which day the week starts on in Qatar
+27. capitalInfo - Capital City Details
+capitalInfo.latlng: [25.28, 51.53] - Coordinates of Doha
+28. postalCode - Postal Code System
+postalCode.format: null - No standard format
+postalCode.regex: null - No validation pattern
+
+================
+// ========================================
+// EDUCATIONAL EXAMPLES: Extracting Data from API Response
+// ========================================
+// These examples demonstrate how to extract different types of data
+// from the REST Countries API response. Check the Postman Console to see the output.
+
+// 1. PARSING THE JSON RESPONSE
+// ========================================
+// The response is an array of country objects. We parse it and get the first country.
+const responseData = pm.response.json();
+const country = responseData[0]; // Get the first country from the array
+
+console.log("=== 1. PARSED RESPONSE ===");
+console.log("Full response is an array with", responseData.length, "country/countries");
+console.log("Working with country:", country.name.common);
+
+
+// 2. EXTRACTING SIMPLE FIELDS
+// ========================================
+// Simple fields are accessed directly using dot notation
+const commonName = country.name.common;
+const officialName = country.name.official;
+const capital = country.capital[0]; // Capital is an array, get first element
+const population = country.population;
+const region = country.region;
+const subregion = country.subregion;
+const area = country.area;
+
+console.log("\n=== 2. SIMPLE FIELDS ===");
+console.log("Common Name:", commonName);
+console.log("Official Name:", officialName);
+console.log("Capital:", capital);
+console.log("Population:", population.toLocaleString());
+console.log("Region:", region);
+console.log("Subregion:", subregion);
+console.log("Area:", area, "km²");
+
+
+// 3. EXTRACTING NESTED FIELDS
+// ========================================
+// Nested fields require multiple levels of dot notation
+// Currency information is nested: currencies -> currency code -> name/symbol
+const currencyCode = Object.keys(country.currencies)[0]; // Get the currency code (e.g., "QAR")
+const currencyName = country.currencies[currencyCode].name;
+const currencySymbol = country.currencies[currencyCode].symbol;
+
+// Other nested fields
+const nativeNameInArabic = country.name.nativeName.ara.common;
+const latitude = country.latlng[0];
+const longitude = country.latlng[1];
+const flagEmoji = country.flag;
+
+console.log("\n=== 3. NESTED FIELDS ===");
+console.log("Currency Code:", currencyCode);
+console.log("Currency Name:", currencyName);
+console.log("Currency Symbol:", currencySymbol);
+console.log("Native Name (Arabic):", nativeNameInArabic);
+console.log("Coordinates:", latitude + "°N, " + longitude + "°E");
+console.log("Flag Emoji:", flagEmoji);
+
+
+// 4. EXTRACTING ARRAY VALUES
+// ========================================
+// Some fields are arrays that need to be iterated or accessed by index
+
+// Languages - object with language codes as keys
+const languageCodes = Object.keys(country.languages);
+const languageNames = Object.values(country.languages);
+
+console.log("\n=== 4. ARRAY VALUES ===");
+console.log("Languages spoken:");
+languageCodes.forEach((code, index) => {
+    console.log(`  - ${languageNames[index]} (${code})`);
+});
+
+// Borders - array of country codes
+const borderingCountries = country.borders || [];
+console.log("Bordering countries:", borderingCountries.length > 0 ? borderingCountries.join(", ") : "None (island nation)");
+
+// Top-level domains
+const topLevelDomains = country.tld;
+console.log("Top-level domains:", topLevelDomains.join(", "));
+
+// Timezones
+const timezones = country.timezones;
+console.log("Timezones:", timezones.join(", "));
+
+
+// 5. WORKING WITH THE TRANSLATIONS OBJECT
+// ========================================
+// Translations is an object where each key is a language code
+const translations = country.translations;
+
+console.log("\n=== 5. TRANSLATIONS ===");
+console.log("Country name in different languages:");
+
+// Extract specific translations
+console.log("  French:", translations.fra.official);
+console.log("  Spanish:", translations.spa.official);
+console.log("  German:", translations.deu.official);
+console.log("  Japanese:", translations.jpn.official);
+console.log("  Chinese:", translations.zho.official);
+
+// Loop through all available translations
+console.log("\nAll available translations:");
+Object.keys(translations).forEach(langCode => {
+    console.log(`  ${langCode}: ${translations[langCode].common}`);
+});
+
+
+// 6. SAVING EXTRACTED VALUES TO VARIABLES
+// ========================================
+// Save data to different variable scopes for use in other requests
+
+// Collection variables (available to all requests in this collection)
+pm.collectionVariables.set("country_name", commonName);
+pm.collectionVariables.set("country_capital", capital);
+pm.collectionVariables.set("country_population", population);
+
+// Environment variables (available across collections in the same environment)
+pm.environment.set("currency_code", currencyCode);
+pm.environment.set("currency_symbol", currencySymbol);
+
+// Global variables (available across all collections and environments)
+pm.globals.set("last_queried_country", commonName);
+
+console.log("\n=== 6. SAVED TO VARIABLES ===");
+console.log("Collection variables:");
+console.log("  - country_name:", pm.collectionVariables.get("country_name"));
+console.log("  - country_capital:", pm.collectionVariables.get("country_capital"));
+console.log("  - country_population:", pm.collectionVariables.get("country_population"));
+
+console.log("\nEnvironment variables:");
+console.log("  - currency_code:", pm.environment.get("currency_code"));
+console.log("  - currency_symbol:", pm.environment.get("currency_symbol"));
+
+console.log("\nGlobal variables:");
+console.log("  - last_queried_country:", pm.globals.get("last_queried_country"));
+
+console.log("\n✅ All extraction examples completed! Check the console output above.");
+console.log("💡 Tip: Use these variables in other requests with {{variable_name}} syntax");
+
+
+// ========================================
+// EXISTING VISUALIZATION SCRIPT (PRESERVED)
+// ========================================
+
+// Visualization Script
+const template = `
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .header {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+    .country-name {
+        font-size: 36px;
+        font-weight: bold;
+        color: #2d3748;
+        margin: 0 0 10px 0;
+    }
+    .official-name {
+        font-size: 18px;
+        color: #718096;
+        margin: 0;
+    }
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .info-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+    }
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    .info-label {
+        font-size: 14px;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+    .info-value {
+        font-size: 24px;
+        color: #2d3748;
+        font-weight: bold;
+        margin: 0;
+    }
+    .info-subtext {
+        font-size: 14px;
+        color: #a0aec0;
+        margin-top: 5px;
+    }
+    .flag {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <div class="flag">🇶🇦</div>
+        <h1 class="country-name">{{country.name.common}}</h1>
+        <p class="official-name">{{country.name.official}}</p>
+    </div>
+    
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="info-label">Capital</div>
+            <div class="info-value">{{country.capital}}</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="info-label">Population</div>
+            <div class="info-value">{{country.population}}</div>
+            <div class="info-subtext">people</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="info-label">Region</div>
+            <div class="info-value">{{country.region}}</div>
+            <div class="info-subtext">{{country.subregion}}</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="info-label">Currency</div>
+            <div class="info-value">{{country.currencySymbol}}</div>
+            <div class="info-subtext">{{country.currencyName}}</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="info-label">Area</div>
+            <div class="info-value">{{country.area}}</div>
+            <div class="info-subtext">km²</div>
+        </div>
+        
+        <div class="info-card">
+            <div class="info-label">Languages</div>
+            <div class="info-value">{{country.languages}}</div>
+        </div>
+    </div>
+</div>
+`;
+
+function constructVisualizerPayload() {
+    const data = pm.response.json()[0];
+    const currCode = Object.keys(data.currencies)[0];
+    
+    return {
+        country: {
+            name: data.name,
+            capital: data.capital[0],
+            population: data.population.toLocaleString(),
+            region: data.region,
+            subregion: data.subregion,
+            area: data.area.toLocaleString(),
+            currencyName: data.currencies[currCode].name,
+            currencySymbol: data.currencies[currCode].symbol,
+            languages: Object.values(data.languages).join(', ')
+        }
+    };
+}
+
+pm.visualizer.set(template, constructVisualizerPayload());
+======================
