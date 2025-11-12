@@ -427,3 +427,27 @@ function constructVisualizerPayload() {
 
 pm.visualizer.set(template, constructVisualizerPayload());
 ======================
+Google MAPS
+            <h2>Find Us on the Map</h2>
+            <iframe 
+                src="https://www.google.com/maps?q=Amal+International+School,+Colombo+6&output=embed"
+                width="90%" height="300" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+//API calls checking weather from API 
+//site documentation site append-current.json(what do we want) ?key=yourapikey&q=cityname
+http://api.weatherapi.com/v1/current.json?key=79e07dbc89a74020ad690344251211&q=colombo
+
+PM of CivoraTech Team,
+
+working with great team of skilled developers of different skills and abilities, how to work with team lead and a large team towards a common goal
+
+a chance to interact and learn about government domains and a great opportunity to make a change and improve peoples lives
+
+Business process Analysis and process optimization and solution is where we are heading 
+
+working and talking with many people , 
+communication , presentation ,documentation and attitude building
+
+use many project management principles and tools
+
+Glad that we get to exercise those skills that are definitely needed and gonna be helpful now and in the future
+ and thankful for Dr. Niroth, our supervisors,lecturers and the supportive staff of ICET 
