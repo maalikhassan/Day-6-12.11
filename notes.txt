@@ -1,0 +1,17 @@
+when making a game, details matter . stuff like number of attempts, the previous entries showing below, if entered a prev value
+saying "you already tried that" etc, shoudns for wrong guess nd rightguess, how mamny attempts it took ...
+those are tiny details that make a big difference in user experience.
+scoreboards
+
+JS game engines:
+- Phaser.io
+- Three.js
+- Unity
+
+*client server architecture*
+- client: frontend, user interface, graphics, input handling
+- server: backend, game logic, database management, multiplayer coordination
+
+API acts as the bridge between client and serverto test if the server exists and send s a reponse, we use Postman 
+
+
